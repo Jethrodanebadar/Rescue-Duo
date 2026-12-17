@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bf4ucmfllk28s"]
+
+[ext_resource type="PackedScene" uid="uid://u6lhwcj1kd1x" path="res://levels/environment.tscn" id="1_c5xpc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_c5xpc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nuvst"]
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=13598997]
+
+[node name="Environment" parent="." unique_id=1983075557 instance=ExtResource("1_c5xpc")]
+
+[node name="Wall" type="Node3D" parent="." unique_id=2065482940]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall" unique_id=1443790690]
+mesh = SubResource("BoxMesh_c5xpc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall" unique_id=297886750]
+shape = SubResource("BoxShape3D_nuvst")

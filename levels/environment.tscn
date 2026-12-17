@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://u6lhwcj1kd1x"]
+
+[ext_resource type="PackedScene" uid="uid://d2tnrs8sr78pn" path="res://entitites/character/character.tscn" id="1_k777y"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_favel"]
+
+[sub_resource type="Sky" id="Sky_qxgpt"]
+sky_material = SubResource("ProceduralSkyMaterial_favel")
+
+[sub_resource type="Environment" id="Environment_c35or"]
+background_mode = 2
+sky = SubResource("Sky_qxgpt")
+
+[sub_resource type="BoxMesh" id="BoxMesh_yilnh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0dwx2"]
+
+[node name="Environment" type="Node3D" unique_id=1983075557]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1033804515]
+environment = SubResource("Environment_c35or")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=116287933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.392265, 12.648708, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1044087246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=256266968]
+transform = Transform3D(64, 0, 0, 0, 1, 0, 0, 0, 64, 0, 0, 0)
+mesh = SubResource("BoxMesh_yilnh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1972803294]
+transform = Transform3D(64, 0, 0, 0, 1, 0, 0, 0, 64, 0, 0, 0)
+shape = SubResource("BoxShape3D_0dwx2")
+
+[node name="Character" parent="." unique_id=1519055130 instance=ExtResource("1_k777y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 25.932026)
