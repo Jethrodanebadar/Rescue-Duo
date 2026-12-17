@@ -1,3 +1,25 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Godot-specific ignores (legacy / Godot 3 compatibility)
+.import/
+export.cfg
+export_presets.cfg
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono / C# specific ignores (remove if not using C#)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Export / Build directories (adjust if you use a custom folder name)
+builds/
+export/
+
+# OS metadata files
+.DS_Store
+**/.DS_Store
+Thumbs.db
