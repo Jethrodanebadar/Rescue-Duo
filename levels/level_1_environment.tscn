@@ -2,18 +2,47 @@
 
 [ext_resource type="PackedScene" uid="uid://u6lhwcj1kd1x" path="res://levels/environment.tscn" id="1_c5xpc"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_c5xpc"]
+[sub_resource type="BoxMesh" id="BoxMesh_nuvst"]
+size = Vector3(18.446228, 1, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_nuvst"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_etvm5"]
+size = Vector3(18.440773, 1.0068359, 1)
 
 [node name="StaticBody3D" type="StaticBody3D" unique_id=13598997]
 
 [node name="Environment" parent="." unique_id=1983075557 instance=ExtResource("1_c5xpc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0072402954, 0, 0)
 
-[node name="Wall" type="Node3D" parent="." unique_id=2065482940]
+[node name="Wall" type="StaticBody3D" parent="." unique_id=808765103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14.412888)
+visible = false
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall" unique_id=1443790690]
-mesh = SubResource("BoxMesh_c5xpc")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall" unique_id=461251542]
+transform = Transform3D(1, 0, 0, 0, 3.8016522, 0, 0, 0, 1, 1.1019592, 2.1440625, 0)
+mesh = SubResource("BoxMesh_nuvst")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall" unique_id=297886750]
-shape = SubResource("BoxShape3D_nuvst")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall" unique_id=510932356]
+transform = Transform3D(1.000594, 0, 0, 0, 3.8, 0, 0, 0, 1, 1.1046146, 2.1569884, 0)
+shape = SubResource("BoxShape3D_etvm5")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=65200839]
+transform = Transform3D(-1.5723092e-06, 0, 1.0000001, 0, 7.2520566, 0, -35.97024, 0, -4.3711392e-08, 16.526806, 4.8692045, 0)
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1762589977]
+transform = Transform3D(35.97024, 0, 0, 0, 7.2520566, 0, 0, 0, 1.0000001, -1.5300064, 5.205516, 19.22774)
+use_collision = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGBox3D2" unique_id=1083786629]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.99999964, 0, 0, 0, 0.99999964, 0.03151659, 0, 1.3868484)
+operation = 2
+radius = 0.067
+height = 0.432
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1463289478]
+transform = Transform3D(-1.5723092e-06, 0, 1.0000001, 0, 7.2520566, 0, -35.97024, 0, -4.3711392e-08, -20.27841, 5.20621, 0.79036236)
+use_collision = true
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1644447824]
+transform = Transform3D(35.97024, 0, 0, 0, 7.2520566, 0, 0, 0, 1.0000001, -1.9454212, 4.907117, -18.987005)
+use_collision = true
